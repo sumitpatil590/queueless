@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: queueless-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: queueless
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CLIENT_ORIGINS
+        sync: false
+      - key: APP_TIMEZONE
+        value: UTC
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: DEMO_TRAFFIC
+        value: "true"

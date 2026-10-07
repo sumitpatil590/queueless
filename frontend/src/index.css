@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-navy-950 font-sans text-white antialiased; margin: 0; min-height: 100vh; }
+  ::selection { background: rgba(47, 125, 240, 0.5); }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  /* translucent panels - the video stays visible but text stays readable */
+  .glass { @apply rounded-2xl border border-white/10 bg-navy-900/60 shadow-glass backdrop-blur-md; }
+  .glass-strong { @apply rounded-2xl border border-white/15 bg-navy-900/80 shadow-glass backdrop-blur-lg; }
+  .panel-light { @apply rounded-2xl border border-white/40 bg-white/95 text-navy-900 shadow-glass; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-700; }
+  .btn-light { @apply btn bg-white text-navy-900 hover:bg-white/90; }
+  .btn-ghost { @apply btn border border-white/20 bg-white/5 text-white hover:bg-white/15; }
+  .btn-danger { @apply btn bg-red-500/90 text-white hover:bg-red-500; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+
+  .label { @apply mb-1.5 block text-sm font-medium text-white/80; }
+  .input { @apply w-full rounded-xl border border-white/15 bg-navy-950/60 px-3.5 py-2.5 text-sm text-white placeholder-white/40 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-500/40 disabled:opacity-60; }
+  .input-error { @apply border-red-400/70; }
+  .field-error { @apply mt-1 text-xs text-red-300; }
+
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .muted { @apply text-white/65; }
+}
